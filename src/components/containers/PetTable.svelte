@@ -939,24 +939,72 @@
       color: red;
     }
   }
-.pet-table-header {
-  text-align: center;
-  padding: 0.65rem 1rem;
-  margin-bottom: 0.65rem;
-  background: var(--menu-bg);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--elevation);
-}
-.pet-table-header h2 {
-  display: inline-block;
-  margin: 0;
-  font-size: 1.2rem;
-  font-weight: 700;
-  background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
+  /* Responsive Card Grid Layout */
+  .pet-table,
+  .pet-table thead,
+  .pet-table tbody {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .pet-table thead tr {
+    display: flex;
+    justify-content: flex-end;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 0.5rem;
+  }
+  .pet-table thead th:not(:last-child) {
+    display: none;
+  }
+  .pet-table thead th:last-child {
+    flex: 0 0 auto;
+    font-size: 0;
+  }
+  .pet-table thead th:last-child button {
+    font-size: 1rem;
+  }
+  .pet-table tbody {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 0.85rem;
+  }
+  .pet-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.85rem;
+    background: linear-gradient(145deg, rgba(52, 14, 24, 0.92), rgba(28, 10, 16, 0.94));
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .pet-table tbody tr:hover {
+    transform: translateY(-3px);
+    border-color: #fbbf24;
+    background: linear-gradient(145deg, rgba(72, 18, 30, 0.95), rgba(38, 12, 20, 0.96));
+  }
+  .pet-table td {
+    border: none !important;
+    padding: 0.45rem !important;
+    background: rgba(22, 8, 13, 0.6);
+    border-radius: 10px;
+  }
+  .pet-table td:first-child {
+    grid-column: 1 / -1;
+    min-width: 100% !important;
+    background: rgba(220, 38, 38, 0.14);
+    padding: 0.6rem !important;
+  }
+  .pet-table td:nth-child(2)::before { content: "NORMAL"; display: block; font-size: 0.65rem; font-weight: 700; color: var(--secondary-text); margin-bottom: 2px; }
+  .pet-table td:nth-child(3)::before { content: "SHINY"; display: block; font-size: 0.65rem; font-weight: 700; color: var(--secondary-text); margin-bottom: 2px; }
+  .pet-table td:nth-child(4)::before { content: "MYTHIC"; display: block; font-size: 0.65rem; font-weight: 700; color: var(--secondary-text); margin-bottom: 2px; }
+  .pet-table td:nth-child(5)::before { content: "SHINY MYTHIC"; display: block; font-size: 0.65rem; font-weight: 700; color: var(--secondary-text); margin-bottom: 2px; }
+  @media (max-width: 600px) {
+    .pet-table tbody {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
