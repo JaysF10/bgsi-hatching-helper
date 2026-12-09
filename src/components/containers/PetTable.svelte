@@ -939,4 +939,24 @@
       color: red;
     }
   }
+.pet-table-header {
+  text-align: center;
+  padding: 0.65rem 1rem;
+  margin-bottom: 0.65rem;
+  background: var(--menu-bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation);
+}
+.pet-table-header h2 {
+  display: inline-block;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ff6b6b, #fff1f2, #fbbf24);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
 </style>
