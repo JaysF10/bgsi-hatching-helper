@@ -100,7 +100,7 @@
 		Math.min(MAX_EQUIPS, Math.max(0, ...accounts.map((a) => a.inventory?.largestTeam ?? 0))) ||
 			FALLBACK_EQUIPS
 	);
-	const equips = $derived(Math.max(equipsOverride ?? defaultEquips, maxLockedCount));
+	const equips = $derived(equipsOverride ?? Math.max(defaultEquips, maxLockedCount));
 	const lockedKeys = $derived(new Set(active[stat].locked));
 	const ignoredCount = $derived(constraints[stat].ignored.length);
 	const excludedKeys = $derived([
